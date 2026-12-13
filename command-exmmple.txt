@@ -1,0 +1,1 @@
+java -cp out Main compress "E:\Atabek_StringProject\lossless_text_compressor\compr.txt" "E:\Atabek_StringProject\lossless_text_compressor\you.txt"
