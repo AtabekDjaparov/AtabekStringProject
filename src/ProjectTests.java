@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.stream.Stream;
 import java.util.stream.Collectors;
 
-/** Автоматическая проверка тестовых файлов проекта. */
 public final class ProjectTests {
     private ProjectTests() {
     }
