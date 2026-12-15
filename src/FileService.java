@@ -3,7 +3,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Отвечает за чтение и запись UTF-8 файлов. */
 public final class FileService {
     private FileService() {
     }
