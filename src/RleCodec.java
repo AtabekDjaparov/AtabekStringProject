@@ -1,12 +1,10 @@
 import java.util.Locale;
 
-/** Кодек RLE: преобразует текст в компактную запись и обратно без потери данных. */
 public final class RleCodec {
     private RleCodec() {
-        // Утилитарный класс: экземпляры не нужны.
+        
     }
 
-    /** Сжимает последовательности одинаковых Unicode-символов. */
     public static String compress(String input) {
         if (input == null) {
             throw new IllegalArgumentException("Входной текст не может быть null.");
@@ -33,7 +31,6 @@ public final class RleCodec {
         return result.toString();
     }
 
-    /** Распаковывает строку RLE. Некорректный формат приводит к понятной ошибке. */
     public static String decompress(String encoded) {
         if (encoded == null) {
             throw new IllegalArgumentException("Сжатая строка не может быть null.");
@@ -95,7 +92,6 @@ public final class RleCodec {
         return result.toString();
     }
 
-    /** Кодирует один символ, чтобы цифры и служебные символы не путались с количеством. */
     private static String escapeCharacter(int codePoint) {
         if (codePoint >= '0' && codePoint <= '9') {
             return "\\" + new String(Character.toChars(codePoint));
@@ -118,7 +114,6 @@ public final class RleCodec {
         return new String(Character.toChars(codePoint));
     }
 
-    /** Разбирает экранированный символ и возвращает позицию после него. */
     private static DecodedCharacter decodeEscape(String text, int slashIndex) {
         int markerIndex = slashIndex + 1;
         if (markerIndex >= text.length()) {
@@ -147,7 +142,6 @@ public final class RleCodec {
         throw formatError(slashIndex, "неизвестная escape-последовательность: \\" + marker);
     }
 
-    /** Разбирает управляющий символ в формате \\u{HEX}. */
     private static DecodedCharacter decodeUnicodeEscape(String text, int slashIndex) {
         int openBrace = slashIndex + 2;
         if (openBrace >= text.length() || text.charAt(openBrace) != '{') {
@@ -172,17 +166,14 @@ public final class RleCodec {
         return new DecodedCharacter(codePoint, closeBrace + 1);
     }
 
-    /** Проверяет, является ли символ ASCII-цифрой. */
     private static boolean isAsciiDigit(char value) {
         return value >= '0' && value <= '9';
     }
 
-    /** Формирует сообщение об ошибке с позицией в сжатой строке. */
     private static IllegalArgumentException formatError(int index, String message) {
         return new IllegalArgumentException("Ошибка формата в позиции " + index + ": " + message + ".");
     }
 
-    /** Внутренний результат разбора одного символа. */
     private static final class DecodedCharacter {
         private final int codePoint;
         private final int nextIndex;
