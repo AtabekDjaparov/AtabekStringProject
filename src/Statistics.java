@@ -1,6 +1,5 @@
 import java.util.Locale;
 
-/** Расчёт и форматирование статистики сжатия. */
 public final class Statistics {
     private Statistics() {
     }
