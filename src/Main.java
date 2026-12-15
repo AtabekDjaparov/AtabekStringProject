@@ -1,6 +1,5 @@
 import java.io.IOException;
 
-/** Точка входа приложения «Без потерь». */
 public class Main {
     private static final String VERSION = "1.0";
 
